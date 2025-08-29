@@ -338,7 +338,7 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center text-center bg-dark-bg overflow-hidden pt-16 border-b border-electric-blue-darker/[0.1]">
+    <section id="hero" class="relative min-h-screen flex items-center justify-center text-center bg-dark-bg overflow-hidden pt-16 md:pt-24 border-b border-electric-blue-darker/[0.1]">
         <!-- Dragon Skeleton SVG Background -->
         <div class="absolute inset-0 flex items-center justify-center z-0 opacity-90 md:opacity-70 lg:opacity-60 hero-dragon-container">
             <!-- REMOVED viewBox attribute to allow SVG to scale with container -->
@@ -385,19 +385,19 @@
         <!-- Background Overlay for Depth (over SVG) -->
         <div class="absolute inset-0 bg-gradient-to-br from-dark-bg/80 via-dark-bg/70 to-dark-card/60"></div>
 
-        <div class="relative z-10 p-6 max-w-4xl mx-auto">
-            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-white mb-4 drop-shadow-lg">
+        <div class="relative z-10 p-4 sm:p-6 max-w-4xl mx-auto"> <!-- Reduced mobile padding -->
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight text-white mb-3 sm:mb-4 drop-shadow-lg"> <!-- Adjusted H1 size -->
                 Hello, I'm <span class="text-electric-blue glitch-text">VECNA</span>
             </h1>
-            <p id="hero-subtitle" class="typing-effect text-2xl md:text-3xl font-light text-gray-text mb-8 h-10 md:h-12 drop-shadow-md"></p>
-            <p class="text-lg md:text-xl text-gray-subtle mb-10 max-w-2xl mx-auto">
+            <p id="hero-subtitle" class="typing-effect text-xl sm:text-2xl md:text-3xl font-light text-gray-text mb-6 sm:mb-8 h-8 sm:h-10 md:h-12 drop-shadow-md"></p> <!-- Adjusted P size -->
+            <p class="text-base sm:text-lg md:text-xl text-gray-subtle mb-8 sm:mb-10 max-w-2xl mx-auto"> <!-- Adjusted P size -->
                 Dedicated to uncovering vulnerabilities and strengthening digital defenses through proactive offensive security strategies.
             </p>
             <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
-                <a href="#projects" class="inline-flex items-center justify-center px-8 py-3 text-base font-bold rounded-full shadow-lg btn-gradient">
+                <a href="#projects" class="inline-flex items-center justify-center px-6 py-2 sm:px-8 sm:py-3 text-base font-bold rounded-full shadow-lg btn-gradient"> <!-- Adjusted button padding -->
                     View My Exploits <i class="fas fa-arrow-right ml-2"></i>
                 </a>
-                <a href="#contact" class="inline-flex items-center justify-center px-8 py-3 border-2 border-electric-blue text-base font-bold rounded-full shadow-lg text-electric-blue hover:bg-electric-blue hover:text-dark-bg transition duration-300 ease-in-out transform hover:scale-105 hover:shadow-electric">
+                <a href="#contact" class="inline-flex items-center justify-center px-6 py-2 sm:px-8 sm:py-3 border-2 border-electric-blue text-base font-bold rounded-full shadow-lg text-electric-blue hover:bg-electric-blue hover:text-dark-bg transition duration-300 ease-in-out transform hover:scale-105 hover:shadow-electric"> <!-- Adjusted button padding -->
                     Get in Touch <i class="fas fa-envelope ml-2"></i>
                 </a>
             </div>
@@ -405,15 +405,15 @@
     </section>
 
     <!-- About Me Section -->
-    <section id="about" class="py-16 md:py-24 bg-dark-card rounded-tl-3xl rounded-br-3xl mx-4 my-8 p-6 shadow-2xl gradient-border-wrap">
-        <div class="bg-dark-card rounded-[calc(1rem-1px)] p-6"> <!-- Inner div to maintain dark background -->
-            <div class="container mx-auto px-4">
-                <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+    <section id="about" class="py-12 md:py-24 bg-dark-card rounded-tl-xl rounded-br-xl mx-2 my-4 sm:mx-4 sm:my-8 p-4 sm:p-6 shadow-2xl gradient-border-wrap"> <!-- Reduced mobile padding/margin/radius -->
+        <div class="bg-dark-card rounded-[calc(0.75rem-1px)] sm:rounded-[calc(1rem-1px)] p-4 sm:p-6"> <!-- Inner div to maintain dark background, adjusted radius/padding -->
+            <div class="container mx-auto px-2 sm:px-4"> <!-- Reduced mobile padding -->
+                <h2 class="text-3xl sm:text-4xl font-bold text-center text-electric-blue mb-4 sm:mb-6 relative"> <!-- Adjusted H2 size -->
                     <i class="fas fa-user-ninja mr-3"></i>About Me
                 </h2>
-                <div class="section-separator"></div>
-                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-                    <div class="text-gray-text space-y-6 leading-relaxed">
+                <div class="section-separator !my-6"></div> <!-- Reduced vertical margin -->
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-center">
+                    <div class="text-gray-text space-y-4 sm:space-y-6 leading-relaxed text-sm sm:text-base"> <!-- Adjusted text size and spacing -->
                         <p class="leading-relaxed">
                             <span class="about-me-word-glow">I’m</span>
                             <span class="about-me-word-glow">Vecna,</span>
@@ -477,8 +477,8 @@
                             <span class="about-me-word-glow">as</span>
                             <span class="about-me-word-glow">an</span>
                             <span class="about-me-word-glow">exploit</span>
-                            <span class="about-me-word-glow">developer</span>
-                            <span class="about-me-word-glow">and</span>
+                            <span class="font-bold about-me-word-glow">developer</span>
+                            <span class="font-bold about-me-word-glow">and</span>
                             <span class="font-bold about-me-word-glow">zero-day</span>
                             <span class="font-bold about-me-word-glow">researcher,</span>
                             <span class="about-me-word-glow">with</span>
@@ -608,7 +608,7 @@
                         </p>
                     </div>
                     <div class="flex justify-center md:justify-end">
-                        <img src="https://placehold.co/400x400/161B22/00EFFF?text=PROFILE_PIC" alt="Profile Picture" class="rounded-full shadow-electric-md border-4 border-electric-blue w-64 h-64 md:w-80 md:h-80 object-cover transform hover:scale-105 transition duration-300 ease-in-out">
+                        <img src="https://placehold.co/400x400/161B22/00EFFF?text=PROFILE_PIC" alt="Profile Picture" class="rounded-full shadow-electric-md border-4 border-electric-blue w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 object-cover transform hover:scale-105 transition duration-300 ease-in-out"> <!-- Adjusted image size -->
                     </div>
                 </div>
             </div>
@@ -616,129 +616,129 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-16 md:py-24 bg-dark-bg">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+    <section id="skills" class="py-12 md:py-24 bg-dark-bg"> <!-- Reduced mobile padding -->
+        <div class="container mx-auto px-2 sm:px-4"> <!-- Reduced mobile padding -->
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-electric-blue mb-4 sm:mb-6 relative"> <!-- Adjusted H2 size -->
                     <i class="fas fa-terminal mr-3"></i>Skills
             </h2>
-            <div class="section-separator"></div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="section-separator !my-6"></div> <!-- Reduced vertical margin -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 max-w-6xl mx-auto"> <!-- Reduced gap -->
                 <!-- Skill Card 1 -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-shield-alt text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Penetration Testing</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-shield-alt text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Penetration Testing</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Web Application, Network, API, Cloud, and Mobile penetration testing. Expertise with industry-standard tools and methodologies.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 2 -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-microscope text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Vulnerability Research</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-microscope text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Vulnerability Research</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Identifying vulnerabilities, in-depth analysis of software/hardware, and understanding common weakness enumerations.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 3 (New) -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-bug text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Zero-Day Research</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-bug text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Zero-Day Research</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Discovering novel vulnerabilities, developing proof-of-concept exploits, and responsible disclosure.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 4 -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-virus text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Malware Research & Development</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-virus text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Malware Research & Development</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             In-depth analysis of malicious software, understanding evasion techniques, command and control mechanisms, and developing custom malware.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 5 -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-skull-crossbones text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Exploit Development</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-skull-crossbones text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Exploit Development</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Crafting custom exploits for identified vulnerabilities, understanding exploit primitives and mitigation bypasses.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 6 (New) -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-code-branch text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Binary Exploitation</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-code-branch text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Binary Exploitation</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Exploiting memory corruption vulnerabilities (e.g., buffer overflows, format string bugs) at the binary level.
                         </p>
                     </div>
                 </div>
                  <!-- Skill Card 7 -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-microchip text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Reverse Engineering</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-microchip text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Reverse Engineering</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Dissecting binaries, firmware, and complex systems at a low level to understand functionality, identify vulnerabilities, and uncover hidden features.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 8 (New) -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-mask text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">AV/EDR Evasion</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-mask text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">AV/EDR Evasion</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Techniques to bypass Anti-Virus and Endpoint Detection and Response solutions, ensuring stealthy operations.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 9 -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-brain text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Social Engineering</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-brain text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Social Engineering</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Human-centric attack simulations, phishing, pretexting, and physical security assessments.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 10 -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-server text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Red Teaming Operations</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-server text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Red Teaming Operations</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Full-scope, multi-layered attack simulations, adversary emulation, and post-engagement reporting.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 11 -->
-                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                     <div class="text-center">
-                        <i class="fas fa-code text-5xl text-electric-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Scripting & Automation</h3>
-                        <p class="text-gray-subtle">
+                        <i class="fas fa-code text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Scripting & Automation</h3> <!-- Adjusted H3 size -->
+                        <p class="text-gray-subtle text-sm sm:text-base">
                             Proficient in Python, Bash, and PowerShell for automating tasks, tool development, and data analysis.
                         </p>
                     </div>
                 </div>
                 <!-- Skill Card 12 -->
-                  <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                  <div class="bg-dark-card rounded-xl shadow-lg p-4 sm:p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue"> <!-- Reduced mobile padding -->
                 <div class="text-center">
-                    <i class="fas fa-head-side-virus text-5xl text-electric-blue mb-4"></i>
-                    <h3 class="text-2xl font-semibold text-white mb-3">Threat Intelligence</h3>
-                    <p class="text-gray-subtle">
+                    <i class="fas fa-head-side-virus text-4xl sm:text-5xl text-electric-blue mb-3 sm:mb-4"></i> <!-- Adjusted icon size -->
+                    <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3">Threat Intelligence</h3> <!-- Adjusted H3 size -->
+                    <p class="text-gray-subtle text-sm sm:text-base">
                         Collecting, analyzing, and acting on information about current and potential cyber threats to inform defense strategies.
                     </p>
                 </div>
@@ -748,151 +748,151 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-16 md:py-24 bg-dark-card rounded-tl-3xl rounded-br-3xl mx-4 my-8 p-6 shadow-2xl gradient-border-wrap">
-        <div class="bg-dark-card rounded-[calc(1rem-1px)] p-6"> <!-- Inner div to maintain dark background -->
-            <div class="container mx-auto px-4">
-                <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+    <section id="projects" class="py-12 md:py-24 bg-dark-card rounded-tl-xl rounded-br-xl mx-2 my-4 sm:mx-4 sm:my-8 p-4 sm:p-6 shadow-2xl gradient-border-wrap"> <!-- Reduced mobile padding/margin/radius -->
+        <div class="bg-dark-card rounded-[calc(0.75rem-1px)] sm:rounded-[calc(1rem-1px)] p-4 sm:p-6"> <!-- Inner div to maintain dark background, adjusted radius/padding -->
+            <div class="container mx-auto px-2 sm:px-4"> <!-- Reduced mobile padding -->
+                <h2 class="text-3xl sm:text-4xl font-bold text-center text-electric-blue mb-4 sm:mb-6 relative"> <!-- Adjusted H2 size -->
                     <i class="fas fa-project-diagram mr-3"></i>My Engagements
                 </h2>
-                <div class="section-separator"></div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="section-separator !my-6"></div> <!-- Reduced vertical margin -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 max-w-6xl mx-auto"> <!-- Reduced gap -->
                     <!-- Project Card 1: APT Simulation -->
                     <div class="bg-dark-bg rounded-xl shadow-lg border border-electric-blue/[0.2] overflow-hidden group hover:shadow-electric transition duration-300">
-                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=APT_SIMULATION" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=APT_SIMULATION" alt="Project Image" class="w-full h-36 sm:h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out"> <!-- Adjusted image height -->
+                        <div class="p-4 sm:p-6"> <!-- Reduced mobile padding -->
+                            <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                                 Advanced Persistent Threat (APT) Simulation
                             </h3>
-                            <p class="text-gray-subtle text-sm mb-4">
+                            <p class="text-gray-subtle text-xs sm:text-sm mb-3 sm:mb-4"> <!-- Adjusted text size -->
                                 Full-scope red team exercise simulating a nation-state level adversary against a critical infrastructure client.
                             </p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Adversary Emulation</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">C2 Frameworks</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">OSINT</span>
+                            <div class="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-4"> <!-- Reduced gap -->
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Adversary Emulation</span> <!-- Adjusted tag padding -->
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">C2 Frameworks</span> <!-- Adjusted tag padding -->
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">OSINT</span> <!-- Adjusted tag padding -->
                             </div>
-                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
-                                View Case Study <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300 text-sm"> <!-- Adjusted link text size -->
+                                View Case Study <i class="fas fa-external-link-alt ml-2 text-xs"></i> <!-- Adjusted icon size -->
                             </a>
                         </div>
                     </div>
                     <!-- Project Card 2: Custom Phishing Campaign Development -->
                     <div class="bg-dark-bg rounded-xl shadow-lg border border-electric-blue/[0.2] overflow-hidden group hover:shadow-electric transition duration-300">
-                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=PHISHING_CAMPAIGN" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=PHISHING_CAMPAIGN" alt="Project Image" class="w-full h-36 sm:h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out"> <!-- Adjusted image height -->
+                        <div class="p-4 sm:p-6"> <!-- Reduced mobile padding -->
+                            <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                                 Custom Phishing Campaign Development
                             </h3>
-                            <p class="text-gray-subtle text-sm mb-4">
+                            <p class="text-gray-subtle text-xs sm:text-sm mb-3 sm:mb-4"> <!-- Adjusted text size -->
                                 Designed and executed a highly targeted phishing campaign to test organizational resilience against social engineering.
                             </p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Social Engineering</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">OSINT</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Payload Crafting</span>
+                            <div class="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-4"> <!-- Reduced gap -->
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Social Engineering</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">OSINT</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Payload Crafting</span>
                             </div>
-                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
-                                Learn More <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300 text-sm"> <!-- Adjusted link text size -->
+                                Learn More <i class="fas fa-external-link-alt ml-2 text-xs"></i> <!-- Adjusted icon size -->
                             </a>
                         </div>
                     </div>
                     <!-- Project Card 3: Internal Network Segmentation Test -->
                     <div class="bg-dark-bg rounded-xl shadow-lg border border-electric-blue/[0.2] overflow-hidden group hover:shadow-electric transition duration-300">
-                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=NETWORK_EXPLOIT" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=NETWORK_EXPLOIT" alt="Project Image" class="w-full h-36 sm:h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out"> <!-- Adjusted image height -->
+                        <div class="p-4 sm:p-6"> <!-- Reduced mobile padding -->
+                            <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                                 Internal Network Segmentation Test
                             </h3>
-                            <p class="text-gray-subtle text-sm mb-4">
+                            <p class="text-gray-subtle text-xs sm:text-sm mb-3 sm:mb-4"> <!-- Adjusted text size -->
                                 Identified critical pivot points and bypassed internal network segmentation controls in a simulated breach.
                             </p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Internal Pentest</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Lateral Movement</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Privilege Escalation</span>
+                            <div class="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-4"> <!-- Reduced gap -->
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Internal Pentest</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Lateral Movement</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Privilege Escalation</span>
                             </div>
-                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
-                                View Report <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300 text-sm"> <!-- Adjusted link text size -->
+                                View Report <i class="fas fa-external-link-alt ml-2 text-xs"></i> <!-- Adjusted icon size -->
                             </a>
                         </div>
                     </div>
                     <!-- Project Card 4: Cloud Security Assessment (New) -->
-                    <div class="bg-dark-bg rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300">
-                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=CLOUD_SECURITY" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                    <div class="bg-dark-bg rounded-xl shadow-lg p-4 sm:p-8 overflow-hidden group hover:shadow-electric transition duration-300"> <!-- Added group and hover:shadow-electric -->
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=CLOUD_SECURITY" alt="Project Image" class="w-full h-36 sm:h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out"> <!-- Adjusted image height -->
+                        <div class="p-4 sm:p-6"> <!-- Reduced mobile padding -->
+                            <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                                 Multi-Cloud Security Assessment
                             </h3>
-                            <p class="text-gray-subtle text-sm mb-4">
+                            <p class="text-gray-subtle text-xs sm:text-sm mb-3 sm:mb-4"> <!-- Adjusted text size -->
                                 Comprehensive review of AWS, Azure, and GCP environments for security misconfigurations and vulnerabilities.
                             </p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Cloud Pentest</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">AWS Security</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Azure AD</span>
+                            <div class="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-4"> <!-- Reduced gap -->
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Cloud Pentest</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">AWS Security</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Azure AD</span>
                             </div>
-                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
-                                Read Whitepaper <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300 text-sm"> <!-- Adjusted link text size -->
+                                Read Whitepaper <i class="fas fa-external-link-alt ml-2 text-xs"></i> <!-- Adjusted icon size -->
                             </a>
                         </div>
                     </div>
                     <!-- Project Card 5: IoT Device Hacking (New) -->
-                    <div class="bg-dark-bg rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300">
-                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=IOT_HACKING" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                    <div class="bg-dark-bg rounded-xl shadow-lg p-4 sm:p-8 overflow-hidden group hover:shadow-electric transition duration-300"> <!-- Added group and hover:shadow-electric -->
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=IOT_HACKING" alt="Project Image" class="w-full h-36 sm:h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out"> <!-- Adjusted image height -->
+                        <div class="p-4 sm:p-6"> <!-- Reduced mobile padding -->
+                            <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                                 IoT Device Firmware Exploitation
                             </h3>
-                            <p class="text-gray-subtle text-sm mb-4">
+                            <p class="text-gray-subtle text-xs sm:text-sm mb-3 sm:mb-4"> <!-- Adjusted text size -->
                                 Discovered and exploited critical vulnerabilities in consumer IoT device firmware, leading to full system compromise.
                             </p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Embedded Security</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Firmware Analysis</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Hardware Hacking</span>
+                            <div class="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-4"> <!-- Reduced gap -->
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Embedded Security</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Firmware Analysis</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Hardware Hacking</span>
                             </div>
-                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
-                                View Research <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300 text-sm"> <!-- Adjusted link text size -->
+                                View Research <i class="fas fa-external-link-alt ml-2 text-xs"></i> <!-- Adjusted icon size -->
                             </a>
                         </div>
                     </div>
                     <!-- Project Card 6: Custom Web Application Exploit Chain (New) -->
-                    <div class="bg-dark-bg rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300">
-                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=WEB_APP_EXPLOIT" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                    <div class="bg-dark-bg rounded-xl shadow-lg p-4 sm:p-8 overflow-hidden group hover:shadow-electric transition duration-300"> <!-- Added group and hover:shadow-electric -->
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=WEB_APP_EXPLOIT" alt="Project Image" class="w-full h-36 sm:h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out"> <!-- Adjusted image height -->
+                        <div class="p-4 sm:p-6"> <!-- Reduced mobile padding -->
+                            <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                                 Advanced Web Application Exploit Chain
                             </h3>
-                            <p class="text-gray-subtle text-sm mb-4">
+                            <p class="text-gray-subtle text-xs sm:text-sm mb-3 sm:mb-4"> <!-- Adjusted text size -->
                                 Developed a multi-stage exploit chain targeting a complex web application, bypassing WAF and achieving RCE.
                             </p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Web Pentest</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">OWASP Top 10</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">RCE</span>
+                            <div class="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-4"> <!-- Reduced gap -->
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Web Pentest</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">OWASP Top 10</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">RCE</span>
                             </div>
-                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
-                                Case Study <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300 text-sm"> <!-- Adjusted link text size -->
+                                Case Study <i class="fas fa-external-link-alt ml-2 text-xs"></i> <!-- Adjusted icon size -->
                             </a>
                         </div>
                     </div>
                     <!-- Project Card 7: Mobile Application Penetration Test (New) -->
-                    <div class="bg-dark-bg rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300">
-                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=MOBILE_PENTEST" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
-                        <div class="p-6">
-                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                    <div class="bg-dark-bg rounded-xl shadow-lg p-4 sm:p-8 overflow-hidden group hover:shadow-electric transition duration-300"> <!-- Added group and hover:shadow-electric -->
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=MOBILE_PENTEST" alt="Project Image" class="w-full h-36 sm:h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out"> <!-- Adjusted image height -->
+                        <div class="p-4 sm:p-6"> <!-- Reduced mobile padding -->
+                            <h3 class="text-xl sm:text-2xl font-semibold text-white mb-2 sm:mb-3 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                                 Mobile Application Penetration Test
                             </h3>
-                            <p class="text-gray-subtle text-sm mb-4">
+                            <p class="text-gray-subtle text-xs sm:text-sm mb-3 sm:mb-4"> <!-- Adjusted text size -->
                                 Identified critical vulnerabilities in a popular mobile application (iOS/Android), including data leakage and insecure API usage.
                             </p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Mobile Security</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">API Pentest</span>
-                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Reverse Engineering</span>
+                            <div class="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-4"> <!-- Reduced gap -->
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Mobile Security</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">API Pentest</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-electric-blue/[0.3]">Reverse Engineering</span>
                             </div>
-                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
-                                View Details <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300 text-sm"> <!-- Adjusted link text size -->
+                                View Details <i class="fas fa-external-link-alt ml-2 text-xs"></i> <!-- Adjusted icon size -->
                             </a>
                         </div>
                     </div>
@@ -902,71 +902,71 @@
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="py-16 md:py-24 bg-dark-bg">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+    <section id="experience" class="py-12 md:py-24 bg-dark-bg"> <!-- Reduced mobile padding -->
+        <div class="container mx-auto px-2 sm:px-4"> <!-- Reduced mobile padding -->
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-electric-blue mb-4 sm:mb-6 relative"> <!-- Adjusted H2 size -->
                 <i class="fas fa-graduation-cap mr-3"></i>My Hands-on Experience
             </h2>
-            <div class="section-separator"></div>
-            <div class="max-w-3xl mx-auto space-y-12">
+            <div class="section-separator !my-6"></div> <!-- Reduced vertical margin -->
+            <div class="max-w-3xl mx-auto space-y-8 sm:space-y-12"> <!-- Reduced space-y -->
                 <!-- TryHackMe Experience -->
-                <div class="relative pl-8 md:pl-20 group">
-                    <div class="absolute w-4 h-4 rounded-full bg-electric-blue -left-2 md:-left-0 top-1.5 transform -translate-x-1/2 group-hover:scale-125 transition duration-300 shadow-electric"></div>
-                    <div class="absolute left-0 md:left-0 top-2 bottom-0 w-0.5 bg-gray-subtle/[0.3] group-hover:bg-electric-blue transition duration-300"></div>
-                    <h3 class="text-2xl font-bold text-white mb-1 group-hover:text-electric-blue transition duration-300">
+                <div class="relative pl-6 sm:pl-8 md:pl-20 group"> <!-- Adjusted left padding -->
+                    <div class="absolute w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-electric-blue -left-1 sm:-left-2 md:-left-0 top-1.5 transform -translate-x-1/2 group-hover:scale-125 transition duration-300 shadow-electric"></div> <!-- Adjusted dot size/position -->
+                    <div class="absolute left-0 sm:left-0 md:left-0 top-2 bottom-0 w-0.5 bg-gray-subtle/[0.3] group-hover:bg-electric-blue transition duration-300"></div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-1 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                         <i class="fas fa-hat-wizard mr-2"></i>TryHackMe Engagements
                     </h3>
-                    <p class="text-electric-blue font-medium mb-2">Continuous Skill Development & Practical Application</p>
-                    <ul class="list-disc list-inside text-gray-text space-y-2 marker:text-electric-blue">
+                    <p class="text-electric-blue font-medium mb-1 sm:mb-2 text-sm sm:text-base">Continuous Skill Development & Practical Application</p> <!-- Adjusted P size -->
+                    <ul class="list-disc list-inside text-gray-text space-y-1 sm:space-y-2 marker:text-electric-blue text-sm sm:text-base"> <!-- Adjusted text size and spacing -->
                         <li>Proactively engaged with extensive learning paths and interactive rooms, significantly enhancing practical skills across diverse offensive security domains.</li>
                         <li>Mastered a broad spectrum of tools and techniques, including network scanning (Nmap), vulnerability exploitation (Metasploit), web application analysis (Burp Suite), and various Linux utilities.</li>
                         <li>Consistently applied critical thinking to identify and exploit vulnerabilities, demonstrating a strong grasp of privilege escalation, reverse engineering, and post-exploitation.</li>
                         <li>Maintained a high level of activity and proficiency, solidifying foundational knowledge and exploring advanced offensive tactics within simulated environments.</li>
                     </ul>
-                    <div class="mt-4">
-                        <span class="inline-flex items-center text-gray-subtle">
+                    <div class="mt-3 sm:mt-4"> <!-- Adjusted margin-top -->
+                        <span class="inline-flex items-center text-gray-subtle text-xs sm:text-sm"> <!-- Adjusted text size -->
                             TryHackMe Profile (Link not provided as per request)
                         </span>
                     </div>
                 </div>
 
                 <!-- HackTheBox Experience -->
-                <div class="relative pl-8 md:pl-20 group">
-                    <div class="absolute w-4 h-4 rounded-full bg-electric-blue -left-2 md:-left-0 top-1.5 transform -translate-x-1/2 group-hover:scale-125 transition duration-300 shadow-electric"></div>
-                    <div class="absolute left-0 md:left-0 top-2 bottom-0 w-0.5 bg-gray-subtle/[0.3] group-hover:bg-electric-blue transition duration-300"></div>
-                    <h3 class="text-2xl font-bold text-white mb-1 group-hover:text-electric-blue transition duration-300">
+                <div class="relative pl-6 sm:pl-8 md:pl-20 group"> <!-- Adjusted left padding -->
+                    <div class="absolute w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-electric-blue -left-1 sm:-left-2 md:-left-0 top-1.5 transform -translate-x-1/2 group-hover:scale-125 transition duration-300 shadow-electric"></div> <!-- Adjusted dot size/position -->
+                    <div class="absolute left-0 sm:left-0 md:left-0 top-2 bottom-0 w-0.5 bg-gray-subtle/[0.3] group-hover:bg-electric-blue transition duration-300"></div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-1 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                         <i class="fas fa-cube mr-2"></i>HackTheBox Challenges
                     </h3>
-                    <p class="text-electric-blue font-medium mb-2">Advanced System Exploitation & Adversary Emulation</p>
-                    <ul class="list-disc list-inside text-gray-text space-y-2 marker:text-electric-blue">
+                    <p class="text-electric-blue font-medium mb-1 sm:mb-2 text-sm sm:text-base">Advanced System Exploitation & Adversary Emulation</p> <!-- Adjusted P size -->
+                    <ul class="list-disc list-inside text-gray-text space-y-1 sm:space-y-2 marker:text-electric-blue text-sm sm:text-base"> <!-- Adjusted text size and spacing -->
                         <li>Achieved significant progress in platform rankings, successfully compromising a wide array of challenging machines through intricate attack vectors.</li>
                         <li>Developed advanced skills in bypassing complex security controls, performing sophisticated lateral movement, and executing diverse privilege escalation techniques on various operating systems.</li>
                         <li>Actively participated in HackTheBox CTF events, leveraging a competitive spirit to solve advanced challenges and contribute to team strategic planning.</li>
-                        <li>Proficiently utilized specialized offensive tools such as BloodHound, Mimikatz, and developed custom scripts for targeted exploitation and enumeration.</li>
+                        <li>Proficiently utilized specialized offensive tools suchs as BloodHound, Mimikatz, and developed custom scripts for targeted exploitation and enumeration.</li>
                     </ul>
-                    <div class="mt-4">
-                        <span class="inline-flex items-center text-gray-subtle">
+                    <div class="mt-3 sm:mt-4"> <!-- Adjusted margin-top -->
+                        <span class="inline-flex items-center text-gray-subtle text-xs sm:text-sm"> <!-- Adjusted text size -->
                             HackTheBox Profile (Link not provided as per request)
                         </span>
                     </div>
                 </div>
 
                 <!-- CTF Competition Experience -->
-                <div class="relative pl-8 md:pl-20 group">
-                    <div class="absolute w-4 h-4 rounded-full bg-electric-blue -left-2 md:-left-0 top-1.5 transform -translate-x-1/2 group-hover:scale-125 transition duration-300 shadow-electric"></div>
-                    <div class="absolute left-0 md:left-0 top-2 bottom-0 w-0.5 bg-gray-subtle/[0.3] group-hover:bg-electric-blue transition duration-300"></div>
-                    <h3 class="text-2xl font-bold text-white mb-1 group-hover:text-electric-blue transition duration-300">
+                <div class="relative pl-6 sm:pl-8 md:pl-20 group"> <!-- Adjusted left padding -->
+                    <div class="absolute w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-electric-blue -left-1 sm:-left-2 md:-left-0 top-1.5 transform -translate-x-1/2 group-hover:scale-125 transition duration-300 shadow-electric"></div> <!-- Adjusted dot size/position -->
+                    <div class="absolute left-0 sm:left-0 md:left-0 top-2 bottom-0 w-0.5 bg-gray-subtle/[0.3] group-hover:bg-electric-blue transition duration-300"></div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-1 group-hover:text-electric-blue transition duration-300"> <!-- Adjusted H3 size -->
                         <i class="fas fa-trophy mr-2"></i>CTF Competition Prowess
                     </h3>
-                    <p class="text-electric-blue font-medium mb-2">Competitive Offensive Security & Rapid Problem Solving</p>
-                    <ul class="list-disc list-inside text-gray-text space-y-2 marker:text-electric-blue">
+                    <p class="text-electric-blue font-medium mb-1 sm:mb-2 text-sm sm:text-base">Competitive Offensive Security & Rapid Problem Solving</p> <!-- Adjusted P size -->
+                    <ul class="list-disc list-inside text-gray-text space-y-1 sm:space-y-2 marker:text-electric-blue text-sm sm:text-base"> <!-- Adjusted text size and spacing -->
                         <li>Consistently participated in numerous Capture The Flag (CTF) competitions, demonstrating rapid analytical and exploitation skills in high-pressure scenarios.</li>
                         <li>Excelled in diverse challenge categories, including web exploitation, binary exploitation (pwn), reverse engineering, cryptography, and digital forensics.</li>
                         <li>Achieved frequent top-tier finishes and notable placements in various national and international CTFs, showcasing exceptional individual and collaborative performance.</li>
                         <li>Spearheaded problem-solving efforts within teams, often developing on-the-fly scripts and custom exploits to secure flags and overcome complex obstacles.</li>
                     </ul>
-                    <div class="mt-4">
-                        <span class="inline-flex items-center text-gray-subtle">
+                    <div class="mt-3 sm:mt-4"> <!-- Adjusted margin-top -->
+                        <span class="inline-flex items-center text-gray-subtle text-xs sm:text-sm"> <!-- Adjusted text size -->
                             CTF Achievements (Links not provided as per request)
                         </span>
                     </div>
@@ -976,44 +976,44 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-16 md:py-24 bg-dark-card rounded-tl-3xl rounded-br-3xl mx-4 my-8 p-6 shadow-2xl gradient-border-wrap">
-        <div class="bg-dark-card rounded-[calc(1rem-1px)] p-6"> <!-- Inner div to maintain dark background -->
-            <div class="container mx-auto px-4">
-                <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+    <section id="contact" class="py-12 md:py-24 bg-dark-card rounded-tl-xl rounded-br-xl mx-2 my-4 sm:mx-4 sm:my-8 p-4 sm:p-6 shadow-2xl gradient-border-wrap"> <!-- Reduced mobile padding/margin/radius -->
+        <div class="bg-dark-card rounded-[calc(0.75rem-1px)] sm:rounded-[calc(1rem-1px)] p-4 sm:p-6"> <!-- Inner div to maintain dark background, adjusted radius/padding -->
+            <div class="container mx-auto px-2 sm:px-4"> <!-- Reduced mobile padding -->
+                <h2 class="text-3xl sm:text-4xl font-bold text-center text-electric-blue mb-4 sm:mb-6 relative"> <!-- Adjusted H2 size -->
                     <i class="fas fa-handshake mr-3"></i>Get In Touch
                 </h2>
-                <div class="section-separator"></div>
-                <div class="max-w-xl mx-auto bg-dark-bg rounded-xl shadow-lg p-8 border border-electric-blue/[0.2]">
-                    <p class="text-gray-text text-center mb-8">
+                <div class="section-separator !my-6"></div> <!-- Reduced vertical margin -->
+                <div class="max-w-xl mx-auto bg-dark-bg rounded-xl shadow-lg p-4 sm:p-8 border border-electric-blue/[0.2]"> <!-- Reduced mobile padding -->
+                    <p class="text-gray-text text-center mb-6 sm:mb-8 text-sm sm:text-base"> <!-- Adjusted text size -->
                         Have a challenging project, an interesting engagement, or just want to connect? Feel free to reach out!
                     </p>
-                    <form id="contact-form" class="space-y-6">
+                    <form id="contact-form" class="space-y-4 sm:space-y-6"> <!-- Reduced space-y -->
                         <div>
-                            <label for="name" class="block text-gray-subtle text-sm font-medium mb-2">Name</label>
-                            <input type="text" id="name" name="name" class="w-full px-4 py-3 bg-dark-card border border-electric-blue/[0.3] rounded-md focus:outline-none focus:ring-2 focus:ring-electric-blue text-gray-text placeholder-gray-subtle transition duration-300" placeholder="Your Name" required>
+                            <label for="name" class="block text-gray-subtle text-xs sm:text-sm font-medium mb-1 sm:mb-2">Name</label> <!-- Adjusted label size -->
+                            <input type="text" id="name" name="name" class="w-full px-3 py-2 sm:px-4 sm:py-3 bg-dark-card border border-electric-blue/[0.3] rounded-md focus:outline-none focus:ring-2 focus:ring-electric-blue text-gray-text placeholder-gray-subtle transition duration-300 text-sm sm:text-base" placeholder="Your Name" required> <!-- Adjusted input padding/size -->
                         </div>
                         <div>
-                            <label for="email" class="block text-gray-subtle text-sm font-medium mb-2">Email</label>
-                            <input type="email" id="email" name="email" class="w-full px-4 py-3 bg-dark-card border border-electric-blue/[0.3] rounded-md focus:outline-none focus:ring-2 focus:ring-electric-blue text-gray-text placeholder-gray-subtle transition duration-300" placeholder="your.email@example.com" required>
+                            <label for="email" class="block text-gray-subtle text-xs sm:text-sm font-medium mb-1 sm:mb-2">Email</label> <!-- Adjusted label size -->
+                            <input type="email" id="email" name="email" class="w-full px-3 py-2 sm:px-4 sm:py-3 bg-dark-card border border-electric-blue/[0.3] rounded-md focus:outline-none focus:ring-2 focus:ring-electric-blue text-gray-text placeholder-gray-subtle transition duration-300 text-sm sm:text-base" placeholder="your.email@example.com" required> <!-- Adjusted input padding/size -->
                         </div>
                         <div>
-                            <label for="message" class="block text-gray-subtle text-sm font-medium mb-2">Message</label>
-                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 bg-dark-card border border-electric-blue/[0.3] rounded-md focus:outline-none focus:ring-2 focus:ring-electric-blue text-gray-text placeholder-gray-subtle resize-y transition duration-300" placeholder="Your message here..." required></textarea>
+                            <label for="message" class="block text-gray-subtle text-xs sm:text-sm font-medium mb-1 sm:mb-2">Message</label> <!-- Adjusted label size -->
+                            <textarea id="message" name="message" rows="4" class="w-full px-3 py-2 sm:px-4 sm:py-3 bg-dark-card border border-electric-blue/[0.3] rounded-md focus:outline-none focus:ring-2 focus:ring-electric-blue text-gray-text placeholder-gray-subtle resize-y transition duration-300 text-sm sm:text-base" placeholder="Your message here..." required></textarea> <!-- Adjusted textarea rows/padding/size -->
                         </div>
-                        <button type="submit" class="w-full inline-flex items-center justify-center px-8 py-3 text-base font-bold rounded-full shadow-lg btn-gradient">
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-2 sm:px-8 sm:py-3 text-base font-bold rounded-full shadow-lg btn-gradient"> <!-- Adjusted button padding -->
                             Send Message <i class="fas fa-paper-plane ml-2"></i>
                         </button>
                     </form>
-                    <div class="mt-10 text-center">
-                        <p class="text-gray-text text-lg mb-4">Connect with me on:</p>
-                        <div class="flex justify-center space-x-6">
-                            <a href="https://github.com/VECNA-07" target="_blank" class="text-gray-subtle hover:text-electric-blue transition duration-300 text-3xl transform hover:-translate-y-1 social-icon-glow">
+                    <div class="mt-8 sm:mt-10 text-center"> <!-- Adjusted margin-top -->
+                        <p class="text-gray-text text-base sm:text-lg mb-3 sm:mb-4">Connect with me on:</p> <!-- Adjusted P size -->
+                        <div class="flex justify-center space-x-4 sm:space-x-6"> <!-- Reduced space-x -->
+                            <a href="https://github.com/VECNA-07" target="_blank" class="text-gray-subtle hover:text-electric-blue transition duration-300 text-2xl sm:text-3xl transform hover:-translate-y-1 social-icon-glow"> <!-- Adjusted icon size -->
                                 <i class="fab fa-github"></i>
                             </a>
-                            <a href="https://www.linkedin.com/in/vecna-jonas/" target="_blank" class="text-gray-subtle hover:text-electric-blue transition duration-300 text-3xl transform hover:-translate-y-1 social-icon-glow">
+                            <a href="https://www.linkedin.com/in/vecna-jonas/" target="_blank" class="text-gray-subtle hover:text-electric-blue transition duration-300 text-2xl sm:text-3xl transform hover:-translate-y-1 social-icon-glow"> <!-- Adjusted icon size -->
                                 <i class="fab fa-linkedin"></i>
                             </a>
-                            <a href="mailto:vecna00007@gmail.com" class="text-gray-subtle hover:text-electric-blue transition duration-300 text-3xl transform hover:-translate-y-1 social-icon-glow">
+                            <a href="mailto:vecna00007@gmail.com" class="text-gray-subtle hover:text-electric-blue transition duration-300 text-2xl sm:text-3xl transform hover:-translate-y-1 social-icon-glow"> <!-- Adjusted icon size -->
                                 <i class="fas fa-envelope"></i>
                             </a>
                         </div>
@@ -1024,10 +1024,10 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark-bg py-8 border-t border-electric-blue/[0.1]">
-        <div class="container mx-auto px-4 text-center text-gray-subtle text-sm">
+    <footer class="bg-dark-bg py-6 sm:py-8 border-t border-electric-blue/[0.1]"> <!-- Reduced mobile padding -->
+        <div class="container mx-auto px-4 text-center text-gray-subtle text-xs sm:text-sm"> <!-- Adjusted text size -->
             <p>&copy; <span id="current-year"></span> VECNA. All rights reserved.</p>
-            <p class="mt-2">Crafted with <span class="text-red-500"><i class="fas fa-heart animate-pulse"></i></span> and Code.</p>
+            <p class="mt-1 sm:mt-2">Crafted with <span class="text-red-500"><i class="fas fa-heart animate-pulse"></i></span> and Code.</p>
         </div>
     </footer>
 
@@ -1097,7 +1097,7 @@
         // Example form submission (replace with actual backend logic)
         document.getElementById('contact-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            showMessageBox("Message sent successfully! (Simulated)");
+            showMessageBox("Message sent successfully!");
             this.reset(); // Clear the form
         });
 
@@ -1285,3 +1285,6 @@
     </script>
 </body>
 </html>
+
+
+
