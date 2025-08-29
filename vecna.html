@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> VECNA | Offensive Security Engineer</title>
+    <!-- Tailwind CSS CDN with custom config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0D1117', /* Deeper, github-like dark background */
+                        'dark-card': '#161B22', /* Slightly lighter for cards */
+                        'electric-blue': '#00EFFF', /* Vibrant electric blue */
+                        'electric-blue-darker': '#00BBDD', /* For hover states */
+                        'gray-text': '#C9D1D9', /* Light gray for body text */
+                        'gray-subtle': '#8B949E', /* Subtler gray */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'electric': '0 0 15px rgba(0, 239, 255, 0.6)',
+                        'electric-md': '0 0 25px rgba(0, 239, 255, 0.8)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+            background-color: #0D1117; /* Use custom dark-bg */
+            color: #C9D1D9; /* Use custom gray-text */
+        }
+        body::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        /* Custom typing effect styles */
+        .typing-effect::after {
+            content: '|';
+            animation: blink-caret .75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--tw-colors-electric-blue); }
+        }
+
+        /* Custom message box styling */
+        #messageBox {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #161B22; /* dark-card */
+            color: #E2E8F0; /* Slate 200 */
+            padding: 15px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            border: 1px solid rgba(0, 239, 255, 0.3); /* electric-blue border */
+        }
+        #messageBox.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Custom button gradient for primary actions */
+        .btn-gradient {
+            background: linear-gradient(90deg, #00EFFF 0%, #00BBDD 100%);
+            color: #0D1117; /* Dark text on bright button */
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #00BBDD 0%, #00EFFF 100%);
+            box-shadow: var(--tw-shadow-electric);
+            transform: scale(1.05);
+        }
+
+        /* Border animation for cards/sections */
+        .gradient-border-wrap {
+            position: relative;
+            z-index: 1;
+            padding: 1px; /* The thickness of the border */
+            border-radius: 1rem; /* Match card border-radius */
+            background: linear-gradient(45deg, #00EFFF, #00BBDD, #3A1C71); /* Multi-color gradient for border */
+            background-size: 200% 200%;
+            animation: gradientBorder 8s ease infinite;
+        }
+        .gradient-border-wrap > div {
+            border-radius: calc(1rem - 1px); /* Inner content should have smaller radius */
+        }
+
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .section-separator {
+            height: 2px;
+            width: 100px;
+            margin: 0 auto 3rem auto;
+            background: linear-gradient(90deg, transparent, var(--tw-colors-electric-blue), transparent);
+            border-radius: 9999px;
+            opacity: 0.7;
+        }
+
+        .nav-item-glow:hover {
+            text-shadow: 0 0 8px var(--tw-colors-electric-blue);
+            transform: translateY(-2px);
+        }
+
+        .social-icon-glow:hover {
+            text-shadow: 0 0 10px var(--tw-colors-electric-blue);
+            transform: translateY(-4px) scale(1.1);
+        }
+
+        /* Glitch effect for VECNA name */
+        .glitch-text {
+            animation: glitch-effect 4s infinite linear alternate;
+        }
+
+        @keyframes glitch-effect {
+            0% {
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            1% {
+                transform: translateX(2px) skewX(-10deg);
+                text-shadow: -2px 0 var(--tw-colors-electric-blue), 2px 0 red;
+            }
+            2% {
+                transform: translateX(-2px) skewX(0deg);
+                text-shadow: 2px 0 var(--tw-colors-electric-blue), -2px 0 red;
+            }
+            3% {
+                transform: translateX(0px) skewX(-5deg);
+                text-shadow: -1px 0 var(--tw-colors-electric-blue), 1px 0 red;
+            }
+            4% {
+                transform: translateX(1px) skewX(0deg);
+                text-shadow: 1px 0 var(--tw-colors-electric-blue), -1px 0 red;
+            }
+            5% {
+                transform: translateX(-1px) skewX(5deg);
+                text-shadow: -1px 0 var(--tw-colors-electric-blue), 1px 0 red;
+            }
+            6% {
+                transform: translateX(0px) skewX(0deg);
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            /* Random short glitches between 6% and 100% */
+            20% {
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            20.1% {
+                transform: translateX(1px) skewX(-2deg);
+                text-shadow: -1px 0 var(--tw-colors-electric-blue), 1px 0 red;
+            }
+            20.2% {
+                transform: translateX(-1px) skewX(2deg);
+                text-shadow: 1px 0 var(--tw-colors-electric-blue), -1px 0 red;
+            }
+            20.3% {
+                transform: translateX(0px) skewX(0deg);
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            40% {
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            40.1% {
+                transform: translateX(-1px) skewX(3deg);
+                text-shadow: 1px 0 var(--tw-colors-electric-blue), -1px 0 red;
+            }
+            40.2% {
+                transform: translateX(1px) skewX(-3deg);
+                text-shadow: -1px 0 var(--tw-colors-electric-blue), 1px 0 red;
+            }
+            40.3% {
+                transform: translateX(0px) skewX(0deg);
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            60% {
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            60.1% {
+                transform: translateX(2px) skewX(-5deg);
+                text-shadow: -2px 0 var(--tw-colors-electric-blue), 2px 0 red;
+            }
+            60.2% {
+                transform: translateX(-2px) skewX(5deg);
+                text-shadow: 2px 0 var(--tw-colors-electric-blue), -2px 0 red;
+            }
+            60.3% {
+                transform: translateX(0px) skewX(0deg);
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            80% {
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            80.1% {
+                transform: translateX(1px) skewX(-1deg);
+                text-shadow: -1px 0 var(--tw-colors-electric-blue), 1px 0 red;
+            }
+            80.2% {
+                transform: translateX(-1px) skewX(1deg);
+                text-shadow: 1px 0 var(--tw-colors-electric-blue), -1px 0 red;
+            }
+            80.3% {
+                transform: translateX(0px) skewX(0deg);
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+            100% {
+                text-shadow: 0 0 0 var(--tw-colors-electric-blue), 0 0 0 var(--tw-colors-electric-blue);
+            }
+        }
+
+        /* Dragon SVG Styling and Hover Effects */
+        .hero-dragon-container svg {
+            width: 100%;
+            height: 100%;
+            /* Remove float animation, JS will handle movement */
+        }
+
+        /* Custom colors from your provided style.css */
+        g #Cabeza path {
+            fill: #161B22; /* Darker card color */
+            stroke: #00EFFF; /* Electric Blue for definition */
+            stroke-width: 0.5;
+        }
+
+        g #Aletas path {
+            fill: url(#LinearGradID_1_themed); /* Use new themed gradient */
+            stroke: #00BBDD; /* Darker electric blue */
+            stroke-width: 0.5;
+        }
+
+        g #Espina path:first-child {
+            fill: url(#LinearGradID_2_themed); /* Use new themed gradient */
+            stroke: #ff5733; /* Subtle red for accent */
+            stroke-width: 0.2;
+        }
+
+        g #Espina path:last-child {
+            fill: url(#LinearGradID_3_themed); /* Use new themed gradient */
+            stroke: #00EFFF; /* Electric Blue */
+            stroke-width: 0.2;
+        }
+
+        /* Adding hover effects with theme colors */
+        .hero-dragon-container svg:hover g #Cabeza path {
+            fill: #00EFFF; /* Electric Blue on hover */
+            stroke: #161B22;
+            transition: fill 0.3s ease, stroke 0.3s ease;
+        }
+
+        .hero-dragon-container svg:hover g #Aletas path {
+            fill: #00BBDD;
+            stroke: #00EFFF;
+            transition: fill 0.3s ease, stroke 0.3s ease;
+        }
+
+        .hero-dragon-container svg:hover g #Espina path:first-child {
+            fill: #00EFFF;
+            stroke: #ff5733;
+            transition: fill 0.3s ease, stroke 0.3s ease;
+        }
+
+        .hero-dragon-container svg:hover g #Espina path:last-child {
+            fill: #ff5733;
+            stroke: #00EFFF;
+            transition: fill 0.3s ease, stroke 0.3s ease;
+        }
+
+        /* About Me Word Glow Effect */
+        .about-me-word-glow {
+            display: inline-block; /* Essential for applying transform and consistent spacing */
+            color: #C9D1D9; /* Default text color */
+            text-shadow: none;
+            transition: color 0.2s ease-in-out, text-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+            margin-right: 0.25em; /* Small space between words */
+            white-space: nowrap; /* Prevent words from breaking across lines */
+        }
+
+        .about-me-word-glow:hover {
+            color: #00EFFF; /* Electric blue on hover */
+            text-shadow: 0 0 10px rgba(0, 239, 255, 0.8), /* Stronger electric blue glow */
+                         0 0 20px rgba(0, 239, 255, 0.6);
+            transform: translateY(-2px); /* Subtle lift effect */
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-gray-text antialiased">
+
+    <!-- Message Box -->
+    <div id="messageBox" class="rounded-lg"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full bg-dark-bg bg-opacity-80 z-50 shadow-lg backdrop-blur-sm rounded-b-xl border-b border-electric-blue-darker/[0.2]">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#hero" class="text-2xl md:text-3xl font-extrabold text-electric-blue hover:text-electric-blue-darker nav-item-glow transition duration-300 rounded-md p-2">
+                <i class="fas fa-user-secret mr-2 animate-pulse"></i>VECNA
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#about" class="text-gray-subtle hover:text-electric-blue font-medium transition duration-300 rounded-md p-2 nav-item-glow">About</a>
+                <a href="#skills" class="text-gray-subtle hover:text-electric-blue font-medium transition duration-300 rounded-md p-2 nav-item-glow">Skills</a>
+                <a href="#projects" class="text-gray-subtle hover:text-electric-blue font-medium transition duration-300 rounded-md p-2 nav-item-glow">Projects</a>
+                <a href="#experience" class="text-gray-subtle hover:text-electric-blue font-medium transition duration-300 rounded-md p-2 nav-item-glow">Experience</a>
+                <a href="#contact" class="text-gray-subtle hover:text-electric-blue font-medium transition duration-300 rounded-md p-2 nav-item-glow">Contact</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-subtle hover:text-electric-blue focus:outline-none focus:ring-2 focus:ring-electric-blue rounded-md p-2">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-bg rounded-b-lg border-t border-electric-blue-darker/[0.1]">
+            <a href="#about" class="block px-4 py-2 text-gray-text hover:bg-dark-card hover:text-electric-blue transition duration-300 rounded-md" onclick="closeMobileMenu()">About</a>
+            <a href="#skills" class="block px-4 py-2 text-gray-text hover:bg-dark-card hover:text-electric-blue transition duration-300 rounded-md" onclick="closeMobileMenu()">Skills</a>
+            <a href="#projects" class="block px-4 py-2 text-gray-text hover:bg-dark-card hover:text-electric-blue transition duration-300 rounded-md" onclick="closeMobileMenu()">Projects</a>
+            <a href="#experience" class="block px-4 py-2 text-gray-text hover:bg-dark-card hover:text-electric-blue transition duration-300 rounded-md" onclick="closeMobileMenu()">Experience</a>
+            <a href="#contact" class="block px-4 py-2 text-gray-text hover:bg-dark-card hover:text-electric-blue transition duration-300 rounded-md" onclick="closeMobileMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center text-center bg-dark-bg overflow-hidden pt-16 border-b border-electric-blue-darker/[0.1]">
+        <!-- Dragon Skeleton SVG Background -->
+        <div class="absolute inset-0 flex items-center justify-center z-0 opacity-90 md:opacity-70 lg:opacity-60 hero-dragon-container">
+            <!-- REMOVED viewBox attribute to allow SVG to scale with container -->
+            <svg class="w-full h-full max-w-7xl max-h-screen" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <g id="Cabeza" transform="matrix(1, 0, 0, 1, 0, 0)">
+                        <path
+                            style="fill: #ff0000; fill-opacity: 1"
+                            d="M-28.9,-1.1L-28.55 -1.95Q-28.1 -3.1 -27.25 -2.95L-26.7 -2.95Q-27.7 -1.65 -28.9 -1.1M-18.35,-1.8Q-15.1 -10.3 -9.6 -6.05Q-15.1 -6.2 -18.35 -1.8M-18.35,1.1Q-15.1 5.45 -9.6 5.35Q-15.1 9.55 -18.35 1.1M-26.7,2.2L-27.25 2.25Q-28.1 2.4 -28.55 1.2L-28.9 0.35Q-27.7 0.9 -26.7 2.2"
+                        />
+                        <path
+                            style="fill: #000000; fill-opacity: 1"
+                            d="M-21.05,-8.25Q-13.6 -15.95 -1.3 -12.1Q-7.85 -8.5 -5.85 -4.35Q-2.3 -4.85 10.5 0.15Q0 4.35 -5.85 3.65Q-7.85 7.75 -1.25 12.45Q-13.6 15.2 -21.05 7.5Q-29.55 4.05 -30.2 -0.35Q-29.55 -4.8 -21.05 -8.25M-26.7,-2.95L-27.25 -2.95Q-28.1 -3.1 -28.55 -1.95L-28.9 -1.1Q-27.7 -1.65 -26.7 -2.95M-9.6,-6.05Q-15.1 -10.3 -18.35 -1.8Q-15.1 -6.2 -9.6 -6.05M-9.6,5.35Q-15.1 5.45 -18.35 1.1Q-15.1 9.55 -9.6 5.35M-28.9,0.35L-28.55 1.2Q-28.1 2.4 -27.25 2.25L-26.7 2.2Q-27.7 0.9 -28.9 0.35"
+                        />
+                    </g>
+                    <g id="Aletas" transform="matrix(1, 0, 0, 1, 0, 0)">
+                        <!-- Themed Linear Gradient for Aletas (Fins) -->
+                        <linearGradient
+                            id="LinearGradID_1_themed"
+                            gradientUnits="userSpaceOnUse"
+                            gradientTransform="matrix(0.0935974, 0, 0, 0.188782, -20.55, 0)"
+                            spreadMethod="pad"
+                            x1="-819.2"
+                            y1="0"
+                            x2="819.2"
+                            y2="0"
+                        >
+                            <stop offset="0" style="stop-color: #0D1117; stop-opacity: 1" /> <!-- Dark background -->
+                            <stop offset="0.5" style="stop-color: #00EFFF; stop-opacity: 0.8" /> <!-- Electric blue -->
+                            <stop offset="1" style="stop-color: #161B22; stop-opacity: 1" /> <!-- Dark card -->
+                        </linearGradient>
+                        <path
+                            style="fill: url(#LinearGradID_1_themed)"
+                            d="M29.75,-36.85Q-17.75 -61.45 -42.05 -40.95L-45.35 -38.35L-53.7 -41.15L-51.15 -44.85Q-34.85 -68.4 21 -57.8Q-32.2 -72.1 -50.25 -50Q-53.85 -45.65 -56.05 -41.95L-64.7 -43.35L-60.6 -50.3Q-45.9 -75.55 5.1 -79.35Q-2.2 -79.8 -9.45 -79.15Q-16.2 -78.55 -22.85 -77.15Q-29.85 -75.65 -36.5 -73Q-43.05 -70.4 -48.8 -66.85Q-54.55 -63.35 -56.8 -60.3L-60.5 -55.4Q-62.95 -52.1 -67 -43.55L-70.55 -43.55L-76.35 -42.95Q-74.6 -49.1 -71.85 -54.85Q-68.9 -61.25 -64.8 -67.1Q-60.8 -73 -55.45 -77.55Q-49.9 -82.35 -43.65 -85.85L-30.6 -92.7Q-24.05 -95.95 -17 -98.25Q-63.75 -86.35 -73.65 -57.1Q-75.75 -50.75 -77.45 -42.75Q-82.9 -41.75 -88 -39.65Q-87.65 -46.65 -86.3 -53.05Q-79.8 -89.8 -36.65 -117.2Q-80.65 -94.5 -87.55 -59.55Q-88.65 -54.15 -88.95 -39.4L-89.8 -38.85L-92.7 -37.6Q-93.75 -44.35 -94.1 -51.15Q-94.4 -58.2 -93.25 -65.1Q-92.15 -72.5 -90.05 -79.65Q-88.05 -86.55 -85 -93Q-82.1 -99.3 -78.45 -105.15Q-74.6 -111.35 -70.25 -117.25Q-65.95 -123.1 -61.1 -128.55Q-70.3 -119.35 -77.9 -108.7Q-86 -97.3 -90.8 -84.05Q-95.8 -70.5 -96 -56.15Q-96.1 -46 -94.05 -36.05L-93.25 -31.55Q-93.5 -35.65 -92.35 -36Q-79.85 -42 -66.6 -40.45Q-52.45 -38.85 -39.2 -33.25Q-28.3 -29.9 -21.25 -24.15Q-17.8 -23.3 -8.6 -15.6Q-12.1 -20.75 -16.75 -24.5Q-24.55 -30.7 -34.25 -34.05L-42.55 -37Q-38.9 -41.25 -31.5 -43.25Q-24.05 -45.3 -16.2 -46.3Q-8.35 -47.35 -1 -46Q5.95 -44.75 12.75 -42.85Q19.85 -40.9 29.75 -36.85M-92.45,-27.35L-94.95 -36.25Q-109.7 -105 -27.95 -154.65Q-98.65 -103.8 -91.75 -39.4L-89.95 -40.2Q-92.2 -105.25 -5.6 -130.9Q-78.8 -99.95 -87.45 -40.9Q-83.15 -42.95 -78.45 -43.95Q-70 -101.3 17.65 -103.8Q-56.9 -93.4 -74.5 -44.55L-67.4 -45.45Q-49.1 -94.95 39.25 -75.65Q-36.75 -84.35 -62.25 -44.25L-57.3 -43.6Q-31.65 -86.5 56.15 -46.05Q-20.3 -73.35 -51.35 -41.7L-45.95 -39.75Q-17.85 -71.35 51.85 -24.8Q-8.7 -56.4 -39.75 -37.05Q-28.15 -34.05 -14.25 -24.45Q-8.6 -19.85 -5.8 -16.95Q5.95 -2.4 20 0Q5.95 2.4 -5.8 16.95Q-8.6 19.85 -14.25 24.45Q-28.15 34.05 -39.75 37.05Q-8.7 56.4 51.85 24.8Q-17.85 71.35 -45.95 39.75L-51.35 41.7Q-20.3 73.35 56.15 46.1Q-31.65 86.5 -57.3 43.65L-62.25 44.3Q-36.75 84.35 39.25 75.7Q-49.1 94.95 -67.4 45.5L-74.5 44.6Q-56.9 93.4 17.65 103.85Q-70 101.3 -78.45 43.95Q-83.15 -42.95 -87.45 -40.9Q-78.8 99.95 -5.6 130.9Q-92.2 105.25 -89.95 40.25L-91.75 39.4Q-98.65 103.8 -27.95 154.65Q-109.7 105 -94.95 36.3L-92.45 27.35Q-93.05 33.9 -92.05 34.75Q-91.1 35.55 -88.95 36.7L-87.95 37Q-83.7 38.25 -79.05 38.8L-77.25 38.95Q-72.55 39.3 -67.5 38.85L-65.45 38.65Q-44.4 36.05 -17.8 19.6Q-9.9 12.8 -15.15 4.4Q-18.15 3.15 -19 0Q-18.15 -3.15 -15.15 -4.4Q-9.9 -12.8 -17.8 -19.6L-17.8 -19.55Q-44.4 -36.05 -65.45 -38.6L-67.5 -38.8Q-72.55 -39.3 -77.25 -38.95L-79.05 -38.75Q-83.7 -38.25 -87.95 -36.95L-88.95 -36.65Q-91.1 -35.55 -92.05 -34.7Q-93.05 -33.9 -92.45 -27.35M-8.6,15.6Q-17.8 23.3 -21.25 24.2Q-28.3 29.9 -39.2 33.3Q-52.45 38.85 -66.6 40.5Q-79.85 42 -92.35 36Q-93.5 35.65 -93.25 31.55L-94.05 36.1Q-96.1 46.05 -96 56.15Q-95.8 70.5 -90.8 84.1Q-86 97.3 -77.9 108.75Q-70.3 119.35 -61.1 128.6Q-65.95 123.1 -70.25 117.25Q-74.6 111.35 -78.45 105.15Q-82.1 99.3 -85 93Q-88.05 86.55 -90.05 79.7Q-92.15 72.5 -93.25 65.1Q-94.4 58.2 -94.1 51.2Q-93.75 44.35 -92.7 37.6L-89.8 38.9L-88.95 39.45Q-88.65 54.15 -87.55 59.55Q-80.65 94.5 -36.65 117.25Q-79.8 89.8 -86.3 53.1Q-87.65 46.65 -88 39.65Q-82.9 41.75 -77.45 42.75Q-75.75 50.75 -73.65 57.15Q-63.75 86.35 -17 98.3Q-24.05 95.95 -30.6 92.75L-43.65 85.9Q-49.9 82.35 -55.45 77.6Q-60.8 73 -64.8 67.15Q-68.9 61.25 -71.85 54.85Q-74.6 49.1 -76.35 42.95L-70.55 43.6L-67 43.6Q-62.95 52.1 -60.5 55.4L-56.8 60.35Q-54.55 63.35 -48.8 66.9Q-43.05 70.4 -36.5 73Q-29.85 75.65 -22.85 77.15Q-16.2 78.55 -9.45 79.15Q-2.2 79.8 5.1 79.35Q-45.9 75.55 -60.6 50.3L-64.7 43.4L-56.05 41.95Q-53.85 45.65 -50.25 50Q-32.2 72.1 21 57.85Q-34.85 68.4 -51.15 44.85L-53.7 41.2L-45.35 38.35L-42.05 40.95Q-17.75 61.45 29.75 36.85Q19.85 40.9 12.75 42.9Q5.95 44.75 -1 46Q-8.35 47.35 -16.2 46.35Q-24.05 45.3 -31.5 43.3Q-38.9 41.25 -42.55 37.05L-34.25 34.05Q-24.55 30.7 -16.75 24.5Q-12.1 20.75 -8.6 15.6"
+                        />
+                    </g>
+                </defs>
+            
+                <g id="screen" />
+            </svg>
+        </div>
+
+
+        <!-- Background Overlay for Depth (over SVG) -->
+        <div class="absolute inset-0 bg-gradient-to-br from-dark-bg/80 via-dark-bg/70 to-dark-card/60"></div>
+
+        <div class="relative z-10 p-6 max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-white mb-4 drop-shadow-lg">
+                Hello, I'm <span class="text-electric-blue glitch-text">VECNA</span>
+            </h1>
+            <p id="hero-subtitle" class="typing-effect text-2xl md:text-3xl font-light text-gray-text mb-8 h-10 md:h-12 drop-shadow-md"></p>
+            <p class="text-lg md:text-xl text-gray-subtle mb-10 max-w-2xl mx-auto">
+                Dedicated to uncovering vulnerabilities and strengthening digital defenses through proactive offensive security strategies.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#projects" class="inline-flex items-center justify-center px-8 py-3 text-base font-bold rounded-full shadow-lg btn-gradient">
+                    View My Exploits <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#contact" class="inline-flex items-center justify-center px-8 py-3 border-2 border-electric-blue text-base font-bold rounded-full shadow-lg text-electric-blue hover:bg-electric-blue hover:text-dark-bg transition duration-300 ease-in-out transform hover:scale-105 hover:shadow-electric">
+                    Get in Touch <i class="fas fa-envelope ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-16 md:py-24 bg-dark-card rounded-tl-3xl rounded-br-3xl mx-4 my-8 p-6 shadow-2xl gradient-border-wrap">
+        <div class="bg-dark-card rounded-[calc(1rem-1px)] p-6"> <!-- Inner div to maintain dark background -->
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+                    <i class="fas fa-user-ninja mr-3"></i>About Me
+                </h2>
+                <div class="section-separator"></div>
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div class="text-gray-text space-y-6 leading-relaxed">
+                        <p class="leading-relaxed">
+                            <span class="about-me-word-glow">I’m</span>
+                            <span class="about-me-word-glow">Vecna,</span>
+                            <span class="about-me-word-glow">a</span>
+                            <span class="font-bold about-me-word-glow">Cybersecurity</span>
+                            <span class="font-bold about-me-word-glow">Engineer</span>
+                            <span class="about-me-word-glow">with</span>
+                            <span class="about-me-word-glow">a</span>
+                            <span class="about-me-word-glow">strong</span>
+                            <span class="about-me-word-glow">offensive</span>
+                            <span class="about-me-word-glow">edge,</span>
+                            <span class="about-me-word-glow">specializing</span>
+                            <span class="about-me-word-glow">in</span>
+                            <span class="font-bold about-me-word-glow">exploit</span>
+                            <span class="font-bold about-me-word-glow">development,</span>
+                            <span class="font-bold about-me-word-glow">reverse</span>
+                            <span class="font-bold about-me-word-glow">engineering,</span>
+                            <span class="font-bold about-me-word-glow">malware</span>
+                            <span class="font-bold about-me-word-glow">research,</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="font-bold about-me-word-glow">red</span>
+                            <span class="font-bold about-me-word-glow">team</span>
+                            <span class="font-bold about-me-word-glow">operations.</span>
+                            <span class="about-me-word-glow">My</span>
+                            <span class="about-me-word-glow">approach</span>
+                            <span class="about-me-word-glow">is</span>
+                            <span class="about-me-word-glow">rooted</span>
+                            <span class="about-me-word-glow">in</span>
+                            <span class="about-me-word-glow">understanding</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="about-me-word-glow">replicating</span>
+                            <span class="about-me-word-glow">the</span>
+                            <span class="about-me-word-glow">tactics</span>
+                            <span class="about-me-word-glow">of</span>
+                            <span class="about-me-word-glow">advanced</span>
+                            <span class="about-me-word-glow">adversaries,</span>
+                            <span class="about-me-word-glow">enabling</span>
+                            <span class="about-me-word-glow">me</span>
+                            <span class="about-me-word-glow">to</span>
+                            <span class="about-me-word-glow">expose</span>
+                            <span class="about-me-word-glow">hidden</span>
+                            <span class="about-me-word-glow">vulnerabilities</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="about-me-word-glow">strengthen</span>
+                            <span class="about-me-word-glow">defenses</span>
+                            <span class="about-me-word-glow">before</span>
+                            <span class="about-me-word-glow">real-world</span>
+                            <span class="about-me-word-glow">attackers</span>
+                            <span class="about-me-word-glow">can</span>
+                            <span class="about-me-word-glow">exploit</span>
+                            <span class="about-me-word-glow">them.</span>
+                        </p>
+                        <p class="leading-relaxed">
+                            <span class="about-me-word-glow">Over</span>
+                            <span class="about-me-word-glow">the</span>
+                            <span class="about-me-word-glow">years,</span>
+                            <span class="about-me-word-glow">I’ve</span>
+                            <span class="about-me-word-glow">honed</span>
+                            <span class="about-me-word-glow">my</span>
+                            <span class="about-me-word-glow">craft</span>
+                            <span class="about-me-word-glow">as</span>
+                            <span class="about-me-word-glow">an</span>
+                            <span class="about-me-word-glow">exploit</span>
+                            <span class="about-me-word-glow">developer</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="font-bold about-me-word-glow">zero-day</span>
+                            <span class="font-bold about-me-word-glow">researcher,</span>
+                            <span class="about-me-word-glow">with</span>
+                            <span class="about-me-word-glow">a</span>
+                            <span class="about-me-word-glow">deep</span>
+                            <span class="about-me-word-glow">focus</span>
+                            <span class="about-me-word-glow">on</span>
+                            <span class="about-me-word-glow">malware</span>
+                            <span class="about-me-word-glow">development</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="about-me-word-glow">advanced</span>
+                            <span class="about-me-word-glow">persistent</span>
+                            <span class="about-me-word-glow">threat</span>
+                            <span class="about-me-word-glow">(APT)-style</span>
+                            <span class="about-me-word-glow">operations.</span>
+                            <span class="about-me-word-glow">Whether</span>
+                            <span class="about-me-word-glow">it’s</span>
+                            <span class="about-me-word-glow">engineering</span>
+                            <span class="about-me-word-glow">stealth</span>
+                            <span class="about-me-word-glow">payloads,</span>
+                            <span class="about-me-word-glow">dissecting</span>
+                            <span class="about-me-word-glow">binaries</span>
+                            <span class="about-me-word-glow">at</span>
+                            <span class="about-me-word-glow">the</span>
+                            <span class="about-me-word-glow">assembly</span>
+                            <span class="about-me-word-glow">level,</span>
+                            <span class="about-me-word-glow">or</span>
+                            <span class="about-me-word-glow">designing</span>
+                            <span class="about-me-word-glow">custom</span>
+                            <span class="about-me-word-glow">attack</span>
+                            <span class="about-me-word-glow">chains,</span>
+                            <span class="about-me-word-glow">I</span>
+                            <span class="about-me-word-glow">thrive</span>
+                            <span class="about-me-word-glow">in</span>
+                            <span class="about-me-word-glow">environments</span>
+                            <span class="about-me-word-glow">that</span>
+                            <span class="about-me-word-glow">demand</span>
+                            <span class="about-me-word-glow">creativity,</span>
+                            <span class="about-me-word-glow">precision,</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="about-me-word-glow">stealth.</span>
+                        </p>
+                        <p class="leading-relaxed">
+                            <span class="about-me-word-glow">My</span>
+                            <span class="about-me-word-glow">red</span>
+                            <span class="about-me-word-glow">team</span>
+                            <span class="about-me-word-glow">philosophy</span>
+                            <span class="about-me-word-glow">is</span>
+                            <span class="about-me-word-glow">not</span>
+                            <span class="about-me-word-glow">just</span>
+                            <span class="about-me-word-glow">about</span>
+                            <span class="about-me-word-glow">breaking</span>
+                            <span class="about-me-word-glow">in</span>
+                            <span class="about-me-word-glow">—</span>
+                            <span class="about-me-word-glow">it’s</span>
+                            <span class="about-me-word-glow">about</span>
+                            <span class="about-me-word-glow">emulating</span>
+                            <span class="about-me-word-glow">sophisticated</span>
+                            <span class="about-me-word-glow">adversaries</span>
+                            <span class="about-me-word-glow">to</span>
+                            <span class="about-me-word-glow">provide</span>
+                            <span class="about-me-word-glow">organizations</span>
+                            <span class="about-me-word-glow">with</span>
+                            <span class="about-me-word-glow">a</span>
+                            <span class="about-me-word-glow">realistic</span>
+                            <span class="about-me-word-glow">picture</span>
+                            <span class="about-me-word-glow">of</span>
+                            <span class="about-me-word-glow">their</span>
+                            <span class="about-me-word-glow">security</span>
+                            <span class="about-me-word-glow">posture.</span>
+                            <span class="about-me-word-glow">This</span>
+                            <span class="about-me-word-glow">includes</span>
+                            <span class="about-me-word-glow">everything</span>
+                            <span class="about-me-word-glow">from</span>
+                            <span class="about-me-word-glow">social</span>
+                            <span class="about-me-word-glow">engineering</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="about-me-word-glow">network</span>
+                            <span class="about-me-word-glow">exploitation</span>
+                            <span class="about-me-word-glow">to</span>
+                            <span class="about-me-word-glow">post-exploitation</span>
+                            <span class="about-me-word-glow">persistence</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="about-me-word-glow">evasion</span>
+                            <span class="about-me-word-glow">techniques.</span>
+                        </p>
+                        <p class="leading-relaxed">
+                            <span class="about-me-word-glow">I’m</span>
+                            <span class="about-me-word-glow">constantly</span>
+                            <span class="about-me-word-glow">pushing</span>
+                            <span class="about-me-word-glow">boundaries,</span>
+                            <span class="about-me-word-glow">exploring</span>
+                            <span class="about-me-word-glow">new</span>
+                            <span class="about-me-word-glow">tools,</span>
+                            <span class="about-me-word-glow">techniques,</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="about-me-word-glow">procedures</span>
+                            <span class="about-me-word-glow">(TTPs)</span>
+                            <span class="about-me-word-glow">to</span>
+                            <span class="about-me-word-glow">stay</span>
+                            <span class="about-me-word-glow">ahead</span>
+                            <span class="about-me-word-glow">in</span>
+                            <span class="about-me-word-glow">the</span>
+                            <span class="about-me-word-glow">ever-evolving</span>
+                            <span class="about-me-word-glow">threat</span>
+                            <span class="about-me-word-glow">landscape.</span>
+                            <span class="about-me-word-glow">To</span>
+                            <span class="about-me-word-glow">me,</span>
+                            <span class="about-me-word-glow">cybersecurity</span>
+                            <span class="about-me-word-glow">isn’t</span>
+                            <span class="about-me-word-glow">just</span>
+                            <span class="about-me-word-glow">a</span>
+                            <span class="about-me-word-glow">career</span>
+                            <span class="about-me-word-glow">—</span>
+                            <span class="about-me-word-glow">it’s</span>
+                            <span class="about-me-word-glow">a</span>
+                            <span class="about-me-word-glow">craft</span>
+                            <span class="about-me-word-glow">of</span>
+                            <span class="about-me-word-glow">outsmarting</span>
+                            <span class="about-me-word-glow">the</span>
+                            <span class="about-me-word-glow">unseen</span>
+                            <span class="about-me-word-glow">and</span>
+                            <span class="about-me-word-glow">securing</span>
+                            <span class="about-me-word-glow">the</span>
+                            <span class="about-me-word-glow">digital</span>
+                            <span class="about-me-word-glow">battlefield.</span>
+                        </p>
+                    </div>
+                    <div class="flex justify-center md:justify-end">
+                        <img src="https://placehold.co/400x400/161B22/00EFFF?text=PROFILE_PIC" alt="Profile Picture" class="rounded-full shadow-electric-md border-4 border-electric-blue w-64 h-64 md:w-80 md:h-80 object-cover transform hover:scale-105 transition duration-300 ease-in-out">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 md:py-24 bg-dark-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+                    <i class="fas fa-terminal mr-3"></i>Skills
+            </h2>
+            <div class="section-separator"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Skill Card 1 -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-shield-alt text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Penetration Testing</h3>
+                        <p class="text-gray-subtle">
+                            Web Application, Network, API, Cloud, and Mobile penetration testing. Expertise with industry-standard tools and methodologies.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 2 -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-microscope text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Vulnerability Research</h3>
+                        <p class="text-gray-subtle">
+                            Identifying vulnerabilities, in-depth analysis of software/hardware, and understanding common weakness enumerations.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 3 (New) -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-bug text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Zero-Day Research</h3>
+                        <p class="text-gray-subtle">
+                            Discovering novel vulnerabilities, developing proof-of-concept exploits, and responsible disclosure.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 4 -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-virus text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Malware Research & Development</h3>
+                        <p class="text-gray-subtle">
+                            In-depth analysis of malicious software, understanding evasion techniques, command and control mechanisms, and developing custom malware.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 5 -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-skull-crossbones text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Exploit Development</h3>
+                        <p class="text-gray-subtle">
+                            Crafting custom exploits for identified vulnerabilities, understanding exploit primitives and mitigation bypasses.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 6 (New) -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-code-branch text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Binary Exploitation</h3>
+                        <p class="text-gray-subtle">
+                            Exploiting memory corruption vulnerabilities (e.g., buffer overflows, format string bugs) at the binary level.
+                        </p>
+                    </div>
+                </div>
+                 <!-- Skill Card 7 -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-microchip text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Reverse Engineering</h3>
+                        <p class="text-gray-subtle">
+                            Dissecting binaries, firmware, and complex systems at a low level to understand functionality, identify vulnerabilities, and uncover hidden features.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 8 (New) -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-mask text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">AV/EDR Evasion</h3>
+                        <p class="text-gray-subtle">
+                            Techniques to bypass Anti-Virus and Endpoint Detection and Response solutions, ensuring stealthy operations.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 9 -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-brain text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Social Engineering</h3>
+                        <p class="text-gray-subtle">
+                            Human-centric attack simulations, phishing, pretexting, and physical security assessments.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 10 -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-server text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Red Teaming Operations</h3>
+                        <p class="text-gray-subtle">
+                            Full-scope, multi-layered attack simulations, adversary emulation, and post-engagement reporting.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 11 -->
+                <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                    <div class="text-center">
+                        <i class="fas fa-code text-5xl text-electric-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Scripting & Automation</h3>
+                        <p class="text-gray-subtle">
+                            Proficient in Python, Bash, and PowerShell for automating tasks, tool development, and data analysis.
+                        </p>
+                    </div>
+                </div>
+                <!-- Skill Card 12 -->
+                  <div class="bg-dark-card rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300 ease-in-out transform hover:-translate-y-2 border border-electric-blue/[0.2] hover:border-electric-blue">
+                <div class="text-center">
+                    <i class="fas fa-head-side-virus text-5xl text-electric-blue mb-4"></i>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Threat Intelligence</h3>
+                    <p class="text-gray-subtle">
+                        Collecting, analyzing, and acting on information about current and potential cyber threats to inform defense strategies.
+                    </p>
+                </div>
+            </div>
+         </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 md:py-24 bg-dark-card rounded-tl-3xl rounded-br-3xl mx-4 my-8 p-6 shadow-2xl gradient-border-wrap">
+        <div class="bg-dark-card rounded-[calc(1rem-1px)] p-6"> <!-- Inner div to maintain dark background -->
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+                    <i class="fas fa-project-diagram mr-3"></i>My Engagements
+                </h2>
+                <div class="section-separator"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Project Card 1: APT Simulation -->
+                    <div class="bg-dark-bg rounded-xl shadow-lg border border-electric-blue/[0.2] overflow-hidden group hover:shadow-electric transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=APT_SIMULATION" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                                Advanced Persistent Threat (APT) Simulation
+                            </h3>
+                            <p class="text-gray-subtle text-sm mb-4">
+                                Full-scope red team exercise simulating a nation-state level adversary against a critical infrastructure client.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Adversary Emulation</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">C2 Frameworks</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">OSINT</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
+                                View Case Study <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project Card 2: Custom Phishing Campaign Development -->
+                    <div class="bg-dark-bg rounded-xl shadow-lg border border-electric-blue/[0.2] overflow-hidden group hover:shadow-electric transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=PHISHING_CAMPAIGN" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                                Custom Phishing Campaign Development
+                            </h3>
+                            <p class="text-gray-subtle text-sm mb-4">
+                                Designed and executed a highly targeted phishing campaign to test organizational resilience against social engineering.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Social Engineering</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">OSINT</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Payload Crafting</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
+                                Learn More <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project Card 3: Internal Network Segmentation Test -->
+                    <div class="bg-dark-bg rounded-xl shadow-lg border border-electric-blue/[0.2] overflow-hidden group hover:shadow-electric transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=NETWORK_EXPLOIT" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                                Internal Network Segmentation Test
+                            </h3>
+                            <p class="text-gray-subtle text-sm mb-4">
+                                Identified critical pivot points and bypassed internal network segmentation controls in a simulated breach.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Internal Pentest</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Lateral Movement</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Privilege Escalation</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
+                                View Report <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project Card 4: Cloud Security Assessment (New) -->
+                    <div class="bg-dark-bg rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=CLOUD_SECURITY" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                                Multi-Cloud Security Assessment
+                            </h3>
+                            <p class="text-gray-subtle text-sm mb-4">
+                                Comprehensive review of AWS, Azure, and GCP environments for security misconfigurations and vulnerabilities.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Cloud Pentest</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">AWS Security</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Azure AD</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
+                                Read Whitepaper <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project Card 5: IoT Device Hacking (New) -->
+                    <div class="bg-dark-bg rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=IOT_HACKING" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                                IoT Device Firmware Exploitation
+                            </h3>
+                            <p class="text-gray-subtle text-sm mb-4">
+                                Discovered and exploited critical vulnerabilities in consumer IoT device firmware, leading to full system compromise.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Embedded Security</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Firmware Analysis</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Hardware Hacking</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
+                                View Research <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project Card 6: Custom Web Application Exploit Chain (New) -->
+                    <div class="bg-dark-bg rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=WEB_APP_EXPLOIT" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                                Advanced Web Application Exploit Chain
+                            </h3>
+                            <p class="text-gray-subtle text-sm mb-4">
+                                Developed a multi-stage exploit chain targeting a complex web application, bypassing WAF and achieving RCE.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Web Pentest</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">OWASP Top 10</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">RCE</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
+                                Case Study <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project Card 7: Mobile Application Penetration Test (New) -->
+                    <div class="bg-dark-bg rounded-xl shadow-lg p-8 hover:shadow-electric transition duration-300">
+                        <img src="https://placehold.co/600x400/0D1117/00EFFF?text=MOBILE_PENTEST" alt="Project Image" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 ease-in-out">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-electric-blue transition duration-300">
+                                Mobile Application Penetration Test
+                            </h3>
+                            <p class="text-gray-subtle text-sm mb-4">
+                                Identified critical vulnerabilities in a popular mobile application (iOS/Android), including data leakage and insecure API usage.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Mobile Security</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">API Pentest</span>
+                                <span class="bg-dark-card text-electric-blue text-xs px-3 py-1 rounded-full border border-electric-blue/[0.3]">Reverse Engineering</span>
+                            </div>
+                            <a href="#" class="inline-flex items-center text-electric-blue hover:text-electric-blue-darker font-medium transition duration-300">
+                                View Details <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 md:py-24 bg-dark-bg">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+                <i class="fas fa-graduation-cap mr-3"></i>My Hands-on Experience
+            </h2>
+            <div class="section-separator"></div>
+            <div class="max-w-3xl mx-auto space-y-12">
+                <!-- TryHackMe Experience -->
+                <div class="relative pl-8 md:pl-20 group">
+                    <div class="absolute w-4 h-4 rounded-full bg-electric-blue -left-2 md:-left-0 top-1.5 transform -translate-x-1/2 group-hover:scale-125 transition duration-300 shadow-electric"></div>
+                    <div class="absolute left-0 md:left-0 top-2 bottom-0 w-0.5 bg-gray-subtle/[0.3] group-hover:bg-electric-blue transition duration-300"></div>
+                    <h3 class="text-2xl font-bold text-white mb-1 group-hover:text-electric-blue transition duration-300">
+                        <i class="fas fa-hat-wizard mr-2"></i>TryHackMe Engagements
+                    </h3>
+                    <p class="text-electric-blue font-medium mb-2">Continuous Skill Development & Practical Application</p>
+                    <ul class="list-disc list-inside text-gray-text space-y-2 marker:text-electric-blue">
+                        <li>Proactively engaged with extensive learning paths and interactive rooms, significantly enhancing practical skills across diverse offensive security domains.</li>
+                        <li>Mastered a broad spectrum of tools and techniques, including network scanning (Nmap), vulnerability exploitation (Metasploit), web application analysis (Burp Suite), and various Linux utilities.</li>
+                        <li>Consistently applied critical thinking to identify and exploit vulnerabilities, demonstrating a strong grasp of privilege escalation, reverse engineering, and post-exploitation.</li>
+                        <li>Maintained a high level of activity and proficiency, solidifying foundational knowledge and exploring advanced offensive tactics within simulated environments.</li>
+                    </ul>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center text-gray-subtle">
+                            TryHackMe Profile (Link not provided as per request)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- HackTheBox Experience -->
+                <div class="relative pl-8 md:pl-20 group">
+                    <div class="absolute w-4 h-4 rounded-full bg-electric-blue -left-2 md:-left-0 top-1.5 transform -translate-x-1/2 group-hover:scale-125 transition duration-300 shadow-electric"></div>
+                    <div class="absolute left-0 md:left-0 top-2 bottom-0 w-0.5 bg-gray-subtle/[0.3] group-hover:bg-electric-blue transition duration-300"></div>
+                    <h3 class="text-2xl font-bold text-white mb-1 group-hover:text-electric-blue transition duration-300">
+                        <i class="fas fa-cube mr-2"></i>HackTheBox Challenges
+                    </h3>
+                    <p class="text-electric-blue font-medium mb-2">Advanced System Exploitation & Adversary Emulation</p>
+                    <ul class="list-disc list-inside text-gray-text space-y-2 marker:text-electric-blue">
+                        <li>Achieved significant progress in platform rankings, successfully compromising a wide array of challenging machines through intricate attack vectors.</li>
+                        <li>Developed advanced skills in bypassing complex security controls, performing sophisticated lateral movement, and executing diverse privilege escalation techniques on various operating systems.</li>
+                        <li>Actively participated in HackTheBox CTF events, leveraging a competitive spirit to solve advanced challenges and contribute to team strategic planning.</li>
+                        <li>Proficiently utilized specialized offensive tools such as BloodHound, Mimikatz, and developed custom scripts for targeted exploitation and enumeration.</li>
+                    </ul>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center text-gray-subtle">
+                            HackTheBox Profile (Link not provided as per request)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- CTF Competition Experience -->
+                <div class="relative pl-8 md:pl-20 group">
+                    <div class="absolute w-4 h-4 rounded-full bg-electric-blue -left-2 md:-left-0 top-1.5 transform -translate-x-1/2 group-hover:scale-125 transition duration-300 shadow-electric"></div>
+                    <div class="absolute left-0 md:left-0 top-2 bottom-0 w-0.5 bg-gray-subtle/[0.3] group-hover:bg-electric-blue transition duration-300"></div>
+                    <h3 class="text-2xl font-bold text-white mb-1 group-hover:text-electric-blue transition duration-300">
+                        <i class="fas fa-trophy mr-2"></i>CTF Competition Prowess
+                    </h3>
+                    <p class="text-electric-blue font-medium mb-2">Competitive Offensive Security & Rapid Problem Solving</p>
+                    <ul class="list-disc list-inside text-gray-text space-y-2 marker:text-electric-blue">
+                        <li>Consistently participated in numerous Capture The Flag (CTF) competitions, demonstrating rapid analytical and exploitation skills in high-pressure scenarios.</li>
+                        <li>Excelled in diverse challenge categories, including web exploitation, binary exploitation (pwn), reverse engineering, cryptography, and digital forensics.</li>
+                        <li>Achieved frequent top-tier finishes and notable placements in various national and international CTFs, showcasing exceptional individual and collaborative performance.</li>
+                        <li>Spearheaded problem-solving efforts within teams, often developing on-the-fly scripts and custom exploits to secure flags and overcome complex obstacles.</li>
+                    </ul>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center text-gray-subtle">
+                            CTF Achievements (Links not provided as per request)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-dark-card rounded-tl-3xl rounded-br-3xl mx-4 my-8 p-6 shadow-2xl gradient-border-wrap">
+        <div class="bg-dark-card rounded-[calc(1rem-1px)] p-6"> <!-- Inner div to maintain dark background -->
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center text-electric-blue mb-6 relative">
+                    <i class="fas fa-handshake mr-3"></i>Get In Touch
+                </h2>
+                <div class="section-separator"></div>
+                <div class="max-w-xl mx-auto bg-dark-bg rounded-xl shadow-lg p-8 border border-electric-blue/[0.2]">
+                    <p class="text-gray-text text-center mb-8">
+                        Have a challenging project, an interesting engagement, or just want to connect? Feel free to reach out!
+                    </p>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-subtle text-sm font-medium mb-2">Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 bg-dark-card border border-electric-blue/[0.3] rounded-md focus:outline-none focus:ring-2 focus:ring-electric-blue text-gray-text placeholder-gray-subtle transition duration-300" placeholder="Your Name" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-subtle text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 bg-dark-card border border-electric-blue/[0.3] rounded-md focus:outline-none focus:ring-2 focus:ring-electric-blue text-gray-text placeholder-gray-subtle transition duration-300" placeholder="your.email@example.com" required>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-subtle text-sm font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 bg-dark-card border border-electric-blue/[0.3] rounded-md focus:outline-none focus:ring-2 focus:ring-electric-blue text-gray-text placeholder-gray-subtle resize-y transition duration-300" placeholder="Your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-8 py-3 text-base font-bold rounded-full shadow-lg btn-gradient">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                    <div class="mt-10 text-center">
+                        <p class="text-gray-text text-lg mb-4">Connect with me on:</p>
+                        <div class="flex justify-center space-x-6">
+                            <a href="https://github.com/VECNA-07" target="_blank" class="text-gray-subtle hover:text-electric-blue transition duration-300 text-3xl transform hover:-translate-y-1 social-icon-glow">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/vecna-jonas/" target="_blank" class="text-gray-subtle hover:text-electric-blue transition duration-300 text-3xl transform hover:-translate-y-1 social-icon-glow">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="mailto:vecna00007@gmail.com" class="text-gray-subtle hover:text-electric-blue transition duration-300 text-3xl transform hover:-translate-y-1 social-icon-glow">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg py-8 border-t border-electric-blue/[0.1]">
+        <div class="container mx-auto px-4 text-center text-gray-subtle text-sm">
+            <p>&copy; <span id="current-year"></span> VECNA. All rights reserved.</p>
+            <p class="mt-2">Crafted with <span class="text-red-500"><i class="fas fa-heart animate-pulse"></i></span> and Code.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for dynamic effects and Dragon Animation -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Typing effect for hero subtitle
+        const heroSubtitle = document.getElementById('hero-subtitle');
+        const phrases = [
+            "Offensive Security Engineer.",
+            "Red Teamer.",
+            "Vulnerability Researcher.",
+            "Adversary Emulation Specialist.",
+            "Mr APT",
+            "0 Day is Always There",
+            "while true; do ./exploit; done"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function typeWriter() {
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                heroSubtitle.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                heroSubtitle.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typingSpeed = 1500; // Pause at end of typing
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typingSpeed = 100; // Speed up when starting new phrase
+            } else {
+                typingSpeed = isDeleting ? 50 : 100;
+            }
+
+            setTimeout(typeWriter, typingSpeed);
+        }
+
+        // Custom message box function (replaces alert())
+        function showMessageBox(message, duration = 3000) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.classList.add('show');
+
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, duration);
+        }
+
+        // Example form submission (replace with actual backend logic)
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showMessageBox("Message sent successfully! (Simulated)");
+            this.reset(); // Clear the form
+        });
+
+        // --- Dragon Animation Logic (Pac-Man style wrap-around) ---
+        "use strict";
+
+        const screen = document.getElementById("screen");
+        const xmlns = "http://www.w3.org/2000/svg";
+        const xlinkns = "http://www.w3.org/1999/xlink";
+
+        let randomDestination = { x: 0, y: 0 }; // Initialize with default values
+        let currentHeading = 0; // Initialize dragon's current heading in radians
+
+        let width, height;
+
+        const resize = () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            // Always set a new random destination on resize for autonomous roaming
+            setNewRandomDestination();
+        };
+
+        window.addEventListener("resize", resize, false);
+        resize();
+
+        const N = 50; // Number of body segments
+        const elems = [];
+        for (let i = 0; i < N; i++) {
+            elems[i] = { use: null, x: width / 2, y: height / 2 };
+        }
+        
+        const destinationThreshold = 100; // How close e0 needs to be to its random destination to pick a new one
+        const autoMoveSpeed = 3.5; // Increased speed for more noticeable straight-line movement
+        const turnSmoothness = 0.05; // Controls how smoothly the dragon turns (smaller = smoother)
+        
+        // Utility function to calculate shortest toroidal distance
+        function getToroidalDistance(p1, p2, canvasWidth, canvasHeight) {
+            let dx = p2.x - p1.x;
+            let dy = p2.y - p1.y;
+
+            if (dx > canvasWidth / 2) dx -= canvasWidth;
+            else if (dx < -canvasWidth / 2) dx += canvasWidth;
+
+            if (dy > canvasHeight / 2) dy -= canvasHeight;
+            else if (dy < -canvasHeight / 2) dy += canvasHeight;
+
+            return { dx, dy };
+        }
+
+        // Function to set a new random destination across the screen
+        function setNewRandomDestination() {
+            randomDestination.x = Math.random() * width;
+            randomDestination.y = Math.random() * height;
+        }
+        
+        // Prepend function for attaching SVG elements
+        const prependElement = (partId, index) => {
+            const elem = document.createElementNS(xmlns, "use");
+            elems[index].use = elem;
+            elem.setAttributeNS(xlinkns, "xlink:href", "#" + partId);
+            screen.prepend(elem);
+        };
+
+        // Populate the SVG <use> elements
+        // elems[0] is the logical 'ghost' head, elems[1] is the visible 'Cabeza'
+        prependElement("Cabeza", 1); 
+        for (let i = 2; i < N; i++) { 
+            if (i % 6 === 2 || i % 6 === 5) prependElement("Aletas", i); // Aletas at more regular intervals for a longer body
+            else prependElement("Espina", i); // Rest are Espina
+        }
+
+        const segmentSpacing = 15; // Allows sufficient spacing for the larger dragon
+        
+        const run = () => {
+            requestAnimationFrame(run);
+
+            let e0 = elems[0]; // The logical 'ghost' head
+
+            // The dragon is always in autonomous movement now
+            const currentTargetX = randomDestination.x;
+            const currentTargetY = randomDestination.y;
+
+            // Check if e0 is close enough to the random destination
+            const distToDest = getToroidalDistance(e0, {x: currentTargetX, y: currentTargetY}, width, height);
+            const euclideanDistanceToDest = Math.sqrt(distToDest.dx * distToDest.dx + distToDest.dy * distToDest.dy);
+
+            if (euclideanDistanceToDest < destinationThreshold) {
+                setNewRandomDestination(); // Pick a new random destination to cover the full screen
+            }
+
+            // Calculate the ideal angle to the target
+            let angleToTarget = Math.atan2(distToDest.dy, distToDest.dx);
+
+            // Calculate the shortest angular difference to smoothly turn
+            let angleDifference = angleToTarget - currentHeading;
+
+            // Normalize angleDifference to be between -PI and PI
+            if (angleDifference > Math.PI) angleDifference -= 2 * Math.PI;
+            else if (angleDifference < -Math.PI) angleDifference += 2 * Math.PI;
+
+            // Smoothly interpolate currentHeading towards angleToTarget
+            currentHeading += angleDifference * turnSmoothness;
+
+            // Normalize currentHeading to be between -PI and PI
+            if (currentHeading > Math.PI) currentHeading -= 2 * Math.PI;
+            else if (currentHeading < -Math.PI) currentHeading += 2 * Math.PI;
+
+            // Move the logical head (e0) using the smoothly interpolated currentHeading
+            e0.x += Math.cos(currentHeading) * autoMoveSpeed;
+            e0.y += Math.sin(currentHeading) * autoMoveSpeed;
+
+            // Apply toroidal wrap-around for the logical head (elems[0])
+            if (e0.x < 0) e0.x += width;
+            else if (e0.x >= width) e0.x -= width;
+            if (e0.y < 0) e0.y += height;
+            else if (e0.y >= height) e0.y -= height;
+            
+            // Loop for visible segments, starting from elems[1] (Cabeza)
+            for (let i = 1; i < N; i++) {
+                let currentSegment = elems[i];
+                let previousSegment = elems[i - 1];
+
+                // Calculate shortest toroidal distance between current and previous segments
+                const segmentRelativeDistance = getToroidalDistance(currentSegment, previousSegment, width, height);
+                const angle = Math.atan2(segmentRelativeDistance.dy, segmentRelativeDistance.dx);
+
+                // Calculate the target position for the current segment to maintain segmentSpacing
+                const targetX = previousSegment.x - Math.cos(angle) * segmentSpacing;
+                const targetY = previousSegment.y - Math.sin(angle) * segmentSpacing;
+
+                // Calculate shortest toroidal distance from currentSegment to its target for smooth interpolation
+                const interpolationDistance = getToroidalDistance(currentSegment, {x: targetX, y: targetY}, width, height);
+
+                // Move currentSegment by a fraction of this shortest toroidal distance
+                const followSmoothness = 2.5; // Increased for a slightly more delayed, smoother follow effect
+                currentSegment.x += interpolationDistance.dx / followSmoothness;
+                currentSegment.y += interpolationDistance.dy / followSmoothness;
+
+                // Apply wrap-around to currentSegment *after* the smooth movement
+                if (currentSegment.x < 0) currentSegment.x += width;
+                else if (currentSegment.x >= width) currentSegment.x -= width;
+                if (currentSegment.y < 0) currentSegment.y += height;
+                else if (currentSegment.y >= height) currentSegment.y -= height;
+
+                // Calculate the rotation for the current segment to point towards the previous segment
+                const rotationAngle = Math.atan2(segmentRelativeDistance.dy, segmentRelativeDistance.dx); 
+
+                // --- SCALING LOGIC for the larger dragon ---
+                const baseScaleFactor = 80; // Overall size of the dragon
+                const scaleDecreasePerIndex = 4; // Tapering effect for the tail
+                
+                const scale = (baseScaleFactor + scaleDecreasePerIndex * (1 - i)) / 50;
+                const finalScale = Math.max(0.15, scale); // Ensures minimum scale doesn't go too small for tail
+
+
+                if (currentSegment.use) { 
+                    currentSegment.use.setAttributeNS(
+                        null,
+                        "transform",
+                        `translate(${currentSegment.x},${currentSegment.y}) rotate(${
+                            (180 / Math.PI) * rotationAngle
+                        }) scale(${finalScale},${finalScale})`
+                    );
+                }
+            }
+        };
+
+        window.onload = function() {
+            setTimeout(typeWriter, 500);
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            setNewRandomDestination();
+            run();
+        };
+
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
